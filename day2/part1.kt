@@ -1,0 +1,28 @@
+package day1.part1
+
+import java.io.File
+
+fun main() {
+  val program = File("input.txt").readLines().get(0)
+
+  val waypoints = "roygbv"
+  var distanceTravelled = 0
+  var currentPosition = 0
+
+  for (goal in program) {
+    val index = waypoints.indexOf(goal)
+    println(
+            "Distance traveled $distanceTravelled. Currently at $currentPosition, next goal $goal at $index"
+    )
+    if (index <= currentPosition) {
+      val remainingDistanceToEnd = waypoints.length - currentPosition
+      distanceTravelled += remainingDistanceToEnd + index
+      currentPosition = index
+    } else {
+      distanceTravelled += index - currentPosition
+      currentPosition = index
+    }
+  }
+
+  println(distanceTravelled)
+}
