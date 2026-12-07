@@ -1,4 +1,4 @@
-package day1.part2
+package day21.part2
 
 import java.io.File
 
