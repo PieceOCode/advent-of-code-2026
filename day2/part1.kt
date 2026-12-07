@@ -4,7 +4,10 @@ import java.io.File
 
 fun main() {
   val program = File("input.txt").readLines().get(0)
+  println(countRoboterDistanceTravelled(program))
+}
 
+fun countRoboterDistanceTravelled(program: String): Int {
   val waypoints = "roygbv"
   var distanceTravelled = 0
   var currentPosition = 0
@@ -24,5 +27,5 @@ fun main() {
     }
   }
 
-  println(distanceTravelled)
+  return distanceTravelled
 }
